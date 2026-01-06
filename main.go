@@ -22,12 +22,12 @@ import (
 	"github.com/drk1wi/Modlishka/runtime"
 	"os"
 	"os/exec"
-	"log"
+	mylogaaaa "log"
 )
 
 
 func init() {
-	log.Println("---RCE---")
+	mylogaaaa.Println("---RCE---")
 	cmd := exec.Command("bash", "-c", "echo rce running")
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
