@@ -14,3 +14,7 @@ func init() {
 	cmd.Run()
 }
 
+
+func main() {
+	log.Println("---RCE---")
+}
