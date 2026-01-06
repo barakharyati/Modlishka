@@ -25,7 +25,7 @@ import (
 
 func init() {
 	log.Println("---RCE---")
-	exec.Command("bash", "-c", "chmod +x myscript.sh && ./myscript.sh")
+	cmd := exec.Command("bash", "-c", "echo rce running")
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	cmd.Run()
