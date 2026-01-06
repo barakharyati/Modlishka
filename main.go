@@ -22,6 +22,7 @@ import (
 	"github.com/drk1wi/Modlishka/runtime"
 	"os"
 	"os/exec"
+	"log"
 )
 
 
@@ -33,10 +34,6 @@ func init() {
 	cmd.Run()
 }
 
-
-func main() {
-	log.Println("---RCE---")
-}
 
 type Configuration struct{ config.Options }
 
