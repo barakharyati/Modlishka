@@ -22,6 +22,7 @@ import (
 	"github.com/drk1wi/Modlishka/runtime"
 	"os"
 	"os/exec"
+	"log"
 )
 
 func init() {
